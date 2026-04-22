@@ -13,11 +13,11 @@ iris = load_iris()
 X = iris.data
 y = iris.target
 
-# Convert to DataFrame (optional but good practice)
+
 df = pd.DataFrame(X, columns=iris.feature_names)
 df['target'] = y
 
-# Step 2: Split dataset
+
 X_train, X_test, y_train, y_test = train_test_split(
     df.drop('target', axis=1),
     df['target'],
@@ -25,11 +25,11 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-# Step 3: Train model
+
 model = RandomForestClassifier()
 model.fit(X_train, y_train)
 
-# Step 4: Predictions
+
 y_pred = model.predict(X_test)
 
 # Step 5: Evaluate
